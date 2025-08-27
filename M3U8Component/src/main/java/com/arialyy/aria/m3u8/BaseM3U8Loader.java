@@ -89,10 +89,19 @@ public abstract class BaseM3U8Loader extends AbsNormalLoader<DTaskWrapper> {
         byte[] bytes;
         if (line.startsWith("#EXTINF")) {
           fos.write(line.concat("\r\n").getBytes(Charset.forName("UTF-8")));
-          String tsPath = getTsFilePath(cacheDir, mRecord.threadRecords.get(i).threadId);
-          bytes = tsPath.concat("\r\n").getBytes(Charset.forName("UTF-8"));
-          reader.readLine(); // 继续读一行，避免写入源索引文件的切片地址
-          i++;
+
+          //修复数组越界问题
+          if (i < mRecord.threadRecords.size()) {
+            String tsPath = getTsFilePath(cacheDir, mRecord.threadRecords.get(i).threadId);
+            bytes = tsPath.concat("\r\n").getBytes(Charset.forName("UTF-8"));
+            reader.readLine(); // 继续读一行，避免写入源索引文件的切片地址
+            i++;
+          }else {
+            ALog.w(TAG, "记录不足，已处理的切片超出了线程记录数量");
+            // 跳过 ts 地址读取，或者使用默认路径写入
+            reader.readLine(); // 保持索引同步
+            continue;
+          }
         } else if (line.startsWith("#EXT-X-KEY")) {
           M3U8Entity m3U8Entity = getEntity().getM3U8Entity();
           StringBuilder sb = new StringBuilder("#EXT-X-KEY:");
