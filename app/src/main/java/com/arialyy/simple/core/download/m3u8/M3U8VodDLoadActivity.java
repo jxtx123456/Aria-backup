@@ -310,11 +310,12 @@ public class M3U8VodDLoadActivity extends BaseActivity<ActivityM3u8VodBinding> {
         //.merge(true)
         //.setVodTsUrlConvert(new VodTsUrlConverter());
     //.setMergeHandler(new TsMergeHandler());
-    option.setUseDefConvert(true);
+    option.setUseDefConvert(false);
+    option.merge(false);
     option.generateIndexFile();
     //option.setKeyUrlConverter(new KeyUrlConverter());
-    //option.setVodTsUrlConvert(new VodTsUrlConverter());
-    option.setBandWidthUrlConverter(new BandWidthUrlConverter());
+    option.setVodTsUrlConvert(new VodTsUrlConverter());
+//    option.setBandWidthUrlConverter(new BandWidthUrlConverter());
     //option.setUseDefConvert(true);
     return option;
   }

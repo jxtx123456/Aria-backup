@@ -1,16 +1,15 @@
 apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
-apply plugin: 'kotlin-android-extensions'
 apply plugin: 'kotlin-kapt'
 
 android {
-  compileSdkVersion rootProject.ext.compileSdkVersion
-  buildToolsVersion rootProject.ext.buildToolsVersion
+  namespace 'com.arialyy.simple'
+  compileSdk rootProject.ext.compileSdkVersion
 
   defaultConfig {
     applicationId "com.arialyy.simple"
-    minSdkVersion rootProject.ext.minSdkVersion
-    targetSdkVersion rootProject.ext.targetSdkVersion
+    minSdk rootProject.ext.minSdkVersion
+    targetSdk rootProject.ext.targetSdkVersion
     versionCode 1
     versionName "1.0"
     multiDexEnabled true
@@ -35,23 +34,34 @@ android {
       minifyEnabled false //混淆
     }
     release {
-      zipAlignEnabled true
       minifyEnabled true
       proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
       signingConfig signingConfigs.release
     }
   }
 
-  dataBinding {
-    enabled = true
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_1_8
+    targetCompatibility JavaVersion.VERSION_1_8
   }
 
-  packagingOptions {
-    exclude 'META-INF/services/javax.annotation.processing.Processor'
-    merge 'META-INF/services/com.arialyy.aria.core.inf.IUtil'
+  kotlinOptions {
+    jvmTarget = '1.8'
   }
 
-  lintOptions {
+  buildFeatures {
+    dataBinding true
+    buildConfig true
+  }
+
+  packaging {
+    resources {
+      excludes += 'META-INF/services/javax.annotation.processing.Processor'
+      merges += 'META-INF/services/com.arialyy.aria.core.inf.IUtil'
+    }
+  }
+
+  lint {
     abortOnError false
   }
 }
@@ -89,7 +99,7 @@ dependencies {
 //    implementation 'com.arialyy.aria:sftpComponent:3.8.12' // 如果需要使用ftp，请增加该组件
 //    implementation 'com.arialyy.aria:m3u8Component:3.8.12' // 如果需要使用m3u8下载功能，请增加该组件
 
-  debugImplementation 'com.amitshekhar.android:debug-db:1.0.6'
+//  debugImplementation 'com.amitshekhar.android:debug-db:1.0.6'
 }
 repositories {
   mavenCentral()

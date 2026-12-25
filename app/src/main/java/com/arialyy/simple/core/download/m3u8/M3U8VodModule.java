@@ -35,7 +35,8 @@ public class M3U8VodModule extends BaseViewModule {
   //private final String defUrl = "https://www.gaoya123.cn/2019/1557993797897.m3u8";
   // 多码率地址：
   //private final String defUrl = "http://devimages.apple.com/iphone/samples/bipbop/bipbopall.m3u8";
-  private final String defUrl = "https://5.voooe.cn/cache/youku/4e00b49a6e4f11155967c2cb3385a2ab.m3u8";
+//  private final String defUrl = "https://5.voooe.cn/cache/youku/4e00b49a6e4f11155967c2cb3385a2ab.m3u8";
+  private final String defUrl = "https://img1.hscow.com/hls/a31d94eabc5b6bf338e20e7e97be3f29/1080/index_287.m3u8?Expires=1798175055&KeyName=Signature&Signature=KN-4475DfZpwsTiNa5pH2E19eZoTWNm2ct2CRjy9qO_g0HElQGqiAQnyi7WhYrgx8Pr1dlpH3gac-4tplNRrAg==";
   //private final String defUrl = "http://pp3zvsk2n.bkt.clouddn.com/20200806/sd/15967206011811803/38475fadd55e4ecea3.m3u8";
   //private final String defUrl = "http://youku.cdn7-okzy.com/20200123/16815_fbe419ed/index.m3u8";
 
@@ -48,7 +49,7 @@ public class M3U8VodModule extends BaseViewModule {
   private final String filePath =
       Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS).getPath()
           //+ "/道士下山.ts";
-          + "/bb1.ts";
+          + "/aria/bb1.m3u8";
 
   private MutableLiveData<DownloadEntity> liveData = new MutableLiveData<>();
   private DownloadEntity singDownloadInfo;
@@ -57,6 +58,10 @@ public class M3U8VodModule extends BaseViewModule {
    * 单任务下载的信息
    */
   LiveData<DownloadEntity> getHttpDownloadInfo(Context context) {
+    File file = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS).getPath()+"/aria");
+    if (!file.exists()){
+      file.mkdirs();
+    }
     String url = AppUtil.getConfigValue(context, M3U8_URL_KEY, defUrl);
     String filePath = AppUtil.getConfigValue(context, M3U8_PATH_KEY, this.filePath);
 
